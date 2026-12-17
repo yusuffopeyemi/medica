@@ -1,0 +1,52 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>>Covenant Medical- Diagnotics Equipment - Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style4.css">
+     <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+   
+</head>
+<body>
+<div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-flask"></i> Covenant Admin</h2>
+            <p> Medical- Diagnotics Portal</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a class="sidebar-nav-item active" data-tab="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a class="sidebar-nav-item" data-tab="products"><i class="fas fa-boxes"></i> Products</a>
+            <a class="sidebar-nav-item" data-tab="orders"><i class="fas fa-shopping-cart"></i> Orders</a>
+            <a class="sidebar-nav-item" data-tab="customers"><i class="fas fa-users"></i> Customers</a>
+            <a class="sidebar-nav-item" data-tab="inventory"><i class="fas fa-warehouse"></i> Inventory</a>
+            <a class="sidebar-nav-item" data-tab="reports"><i class="fas fa-chart-line"></i> Reports</a>
+            <a class="sidebar-nav-item" data-tab="settings"><i class="fas fa-cog"></i> Settings</a>
+            <a class="sidebar-nav-item" href="index1.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="top-bar">
+            <h1 class="page-title" id="mainPageTitle">Dashboard</h1>
+            <div class="admin-profile">
+                <span>Admin User</span>
+                <div class="avatar">AD</div>
+            </div>
+        </div>
+        
+        <div id="adminContent"></div>
+    </main>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="app4.js"></script>
+</body>
+</html>

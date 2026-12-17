@@ -1,0 +1,41 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Covenant Medical - My Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style5.css">
+     <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+
+</head>
+<body>
+<div class="dashboard-wrapper">
+    <aside class="user-sidebar">
+        <div class="logo"><img  src="covenant.png" alt=""></div>
+        <div class="user-menu">
+            <div class="user-menu-item active" data-tab="overview"><i class="fas fa-tachometer-alt"></i> Overview</div>
+            <div class="user-menu-item" data-tab="orders"><i class="fas fa-shopping-bag"></i> My Orders</div>
+            <div class="user-menu-item" data-tab="wishlist"><i class="fas fa-heart"></i> Wishlist</div>
+            <div class="user-menu-item" data-tab="addresses"><i class="fas fa-map-marker-alt"></i> Addresses</div>
+            <div class="user-menu-item" data-tab="settings"><i class="fas fa-user-cog"></i> Account Settings</div>
+            <div class="user-menu-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+        </div>
+    </aside>
+    
+    <main class="user-main" id="userMain">
+        <div class="welcome-header">
+            <h1>Welcome back, <span id="userName">Dr. Yusuff Opeyemi</span>!</h1>
+            <p>Manage your orders, wishlist, and account settings.</p>
+        </div>
+        <div id="dashboardContent"></div>
+    </main>
+</div>
+
+<script src="app5.js">
+   
+</script>
+</body>
+</html>

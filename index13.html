@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password - LabMart Scientific</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; min-height: 100vh; background: linear-gradient(135deg, #0057D9 0%, #00AEEF 100%); display: flex; align-items: center; justify-content: center; }
+        .container { width: 100%; max-width: 450px; padding: 20px; }
+        .card { background: white; border-radius: 24px; padding: 40px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); }
+        .logo { text-align: center; margin-bottom: 32px; }
+        .logo h2 { color: #0057D9; font-size: 1.8rem; }
+        .logo i { color: #00AEEF; }
+        h1 { font-size: 1.5rem; color: #1a1f2e; margin-bottom: 8px; }
+        p { color: #6c757d; margin-bottom: 24px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group input { width: 100%; padding: 14px; border: 2px solid #e9ecef; border-radius: 12px; font-size: 14px; }
+        .form-group input:focus { outline: none; border-color: #0057D9; }
+        .btn { width: 100%; background: #0057D9; color: white; border: none; padding: 14px; border-radius: 40px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .btn:hover { background: #0046b3; transform: translateY(-2px); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .back-link { text-align: center; margin-top: 20px; }
+        .back-link a { color: #0057D9; text-decoration: none; font-weight: 600; }
+        .message { padding: 12px; border-radius: 8px; margin-bottom: 20px; display: none; }
+        .message.success { background: #d4edda; color: #155724; display: block; }
+        .message.error { background: #f8d7da; color: #721c24; display: block; }
+        .spinner { display: inline-block; width: 20px; height: 20px; border: 2px solid white; border-radius: 50%; border-top-color: transparent; animation: spin 0.6s linear infinite; margin-right: 8px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .password-strength { height: 4px; background: #e9ecef; border-radius: 2px; margin-top: 6px; overflow: hidden; }
+        .strength-bar { height: 100%; width: 0%; transition: width 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="logo"><h2><i class="fas fa-flask"></i>Convenent</h2></div>
+            <h1>Set New Password</h1>
+            <p>Enter your new password below.</p>
+
+            <div id="message" class="message"></div>
+
+            <form id="resetForm">
+                <div class="form-group">
+                    <input type="password" id="newPassword" placeholder="New Password" required minlength="6">
+                    <div class="password-strength"><div class="strength-bar" id="strengthBar"></div></div>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                </div>
+                <button type="submit" class="btn" id="submitBtn">Reset Password</button>
+            </form>
+
+            <div class="back-link">
+                <a href="index8.html"> Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = window.COVENANT_API_URL;
+        const form = document.getElementById('resetForm');
+        const newPass = document.getElementById('newPassword');
+        const confirmPass = document.getElementById('confirmPassword');
+        const submitBtn = document.getElementById('submitBtn');
+        const messageDiv = document.getElementById('message');
+        const strengthBar = document.getElementById('strengthBar');
+
+        // Get token from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+
+        if (!token) {
+            showMessage('❌ Invalid reset link. Please request a new one.', 'error');
+            submitBtn.disabled = true;
+        }
+
+        // Password strength
+        newPass.addEventListener('input', function() {
+            const val = this.value;
+            let strength = 0;
+            if (val.length >= 6) strength++;
+            if (val.length >= 10) strength++;
+            if (/[A-Z]/.test(val)) strength++;
+            if (/[0-9]/.test(val)) strength++;
+            if (/[^A-Za-z0-9]/.test(val)) strength++;
+            const percent = (strength / 5) * 100;
+            strengthBar.style.width = percent + '%';
+            const colors = ['#dc3545', '#ffc107', '#28a745', '#20c997', '#0057D9'];
+            strengthBar.style.background = colors[Math.min(strength, 4)];
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!API_URL) {
+                showMessage('Password reset is unavailable because the account service is not configured for this static site. Please contact support.', 'error');
+                return;
+            }
+
+            const password = newPass.value;
+            const confirm = confirmPass.value;
+
+            if (password.length < 6) {
+                showMessage('Password must be at least 6 characters', 'error');
+                return;
+            }
+            if (password !== confirm) {
+                showMessage('Passwords do not match', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span> Resetting...';
+
+            try {
+                const response = await fetch(`${API_URL}/auth/reset-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token, newPassword: password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage('✅ Password reset successful! Redirecting to login...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'index8.html';
+                    }, 2000);
+                } else {
+                    showMessage(data.message || 'Reset failed', 'error');
+                }
+            } catch (error) {
+                console.error('Password reset request failed:', error);
+                showMessage('Network error. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Reset Password';
+            }
+        });
+
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            setTimeout(() => {
+                messageDiv.className = 'message';
+            }, 6000);
+        }
+    </script>
+</body>
+</html>

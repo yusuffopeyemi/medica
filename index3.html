@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Covenant - Shopping Cart</title>
+ 
+     <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style3.css">
+</head>
+<body>
+    <!-- Premium Header -->
+    <header class="site-header" id="mainHeader">
+        <!-- Top Utility Bar -->
+        <div class="top-bar">
+            <div class="container top-bar-inner">
+                <div class="top-bar-left">
+                    <span><i class="fas fa-truck"></i> Free Shipping on Orders Over $500</span>
+                    <span class="top-bar-divider"></span>
+                    <span><i class="fas fa-phone-alt"></i> +234 803 456 7890</span>
+                </div>
+                <div class="top-bar-right">
+                    <a href="#" aria-label="Facebook"><img src="face.png" alt=""></a>
+                    <a href="#" aria-label="Twitter"><img src="X.png" alt=""></a>
+                    <a href="#" aria-label="LinkedIn"><img src="in.png" alt=""></a>
+                    <a href="#" aria-label="Instagram"><img src="icons8_instagram_logo_100px.png" alt=""></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <div class="main-header">
+            <div class="container nav-container">
+                <a href="index1.html" class="brand-logo">
+                    <img src="covenant.png" alt="Covenant Medical">
+                </a>
+
+                <nav class="main-nav" id="navMenu">
+                    <ul class="nav-list">
+                        <li><a href="index1.html">Home</a></li>
+                        <li><a href="index2.html">Shop</a></li>
+                        <li><a href="index10.html">About</a></li>
+                        <li><a href="index11.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="#" class="action-btn search-trigger" id="searchToggle" aria-label="Search"><i class="fas fa-search"></i></a>
+                    <a href="index7.html" class="action-btn" aria-label="Wishlist"><i class="far fa-heart"></i><span class="count-badge" id="wishlistCount">0</span></a>
+                    <a href="index3.html" class="action-btn" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="count-badge" id="cartCount">0</span></a>
+                    <a href="index8.html" class="btn-login" id="authBtn">Sign In </i></a>
+                </div>
+
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" style="margin: 40px auto;">
+        <h2 style="color: white;">Shopping Cart</h2>
+        <div id="cartItemsContainer"></div>
+        <div id="cartSummaryContainer"></div>
+        <a href="index6.html" class="btn-primary">Proceed to Checkout</a>
+    </div>
+  <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-col footer-brand">
+                    <img src="covenant.png" alt="Covenant Medical" class="footer-logo">
+                    <p>Your trusted partner for premium laboratory equipment, medical diagnostics, and scientific supplies for research, clinical, and industrial laboratories.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index1.html">Home</a></li>
+                        <li><a href="index2.html">Shop</a></li>
+                        <li><a href="index10.html">About Us</a></li>
+                        <li><a href="index11.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="index2.html">Diagnostics Equipment</a></li>
+                        <li><a href="index2.html">Laboratory Supplies</a></li>
+                        <li><a href="index2.html">Medical Reagents</a></li>
+                        <li><a href="index2.html">Safety Gear</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-col">
+                    <h4>Get In Touch</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 23 Adeniran Ogunsanya St, Surulere, Lagos</li>
+                        <li><i class="fas fa-phone"></i> +234 (0) 803 456 7890</li>
+                        <li><i class="fas fa-envelope"></i> info@covenantmedical.com</li>
+                        <li><i class="fas fa-clock"></i> Mon – Fri: 8:00 AM – 6:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 Covenant Medical Ltd. All rights reserved.</p>
+                <ul class="footer-legal">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+<script>
+    const mt = document.getElementById('mobileToggle');
+    const mn = document.getElementById('navMenu');
+    if (mt && mn) mt.addEventListener('click', () => {
+        mn.classList.toggle('active');
+        mt.classList.toggle('active');
+    });
+</script>
+</body>
+<script src="app3.js"></script>
+</html>

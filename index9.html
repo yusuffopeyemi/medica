@@ -1,0 +1,127 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Covenant Medical- Create Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+     <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; min-height: 100vh; background: linear-gradient(135deg, rgba(255, 255, 255, 0) 0%, #00afef00 100%),url(hero.jpeg); display: flex; align-items: center; justify-content: center; padding: 40px 20px; background-position: center;background-size:cover; }
+        
+        .register-container { width: 100%; max-width: 500px; }
+        .register-card { background: white; border-radius: 24px; padding: 40px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); }
+        .logo { text-align: center; margin-bottom: 24px; }
+        .logo h2 { color: #0057D9; font-size: 1.8rem; }
+        .register-title { text-align: center; margin-bottom: 28px; }
+        .register-title h1 { font-size: 1.5rem; color: #1a1f2e; }
+        
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 500; color: #333; }
+        .form-group input { width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 14px; transition: 0.2s; }
+        .form-group input:focus { outline: none; border-color: #0057D9; }
+        .form-group input.error { border-color: #dc3545; }
+        
+        .password-strength { margin-top: 6px; height: 4px; background: #e9ecef; border-radius: 2px; overflow: hidden; }
+        .strength-bar { height: 100%; width: 0%; transition: width 0.3s; }
+        .strength-text { font-size: 0.7rem; margin-top: 4px; color: #6c757d; }
+        
+        .register-btn { width: 100%; background: #0057D9; color: white; border: none; padding: 14px; border-radius: 40px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 10px; }
+        .login-link { text-align: center; margin-top: 20px; }
+        .login-link a { color: #0057D9; text-decoration: none; font-weight: 600; }
+                .logo img{ height:80px; width:150px; margin-top: 60px; }
+        .error-msg { color: #dc3545; font-size: 0.75rem; margin-top: 4px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-card">
+            <div class="logo"><img src="covenant.png" alt="Covenant Medical"></div>
+            <div class="register-title"><h1>Create Account</h1></div>
+            <p style="margin: -14px 0 20px; padding: 10px 12px; border-radius: 8px; background: #eef5ff; color: #31527c; font-size: 0.82rem; line-height: 1.5; text-align: center;">Preview mode: your demo profile is saved only in this browser. Passwords are not saved and this is not secure authentication.</p>
+            
+            <form id="registerForm">
+                <div class="form-group"><label for="fullName">Full Name *</label><input type="text" id="fullName" placeholder="Dr. Jane Smith" required></div>
+                <div class="form-group"><label for="regEmail">Email Address *</label><input type="email" id="regEmail" placeholder="scientist@researchlab.edu" required><div class="error-msg" id="emailError"></div></div>
+                <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" placeholder="+234 803 456 7890"></div>
+                <div class="form-group"><label for="regPassword">Password *</label><input type="password" id="regPassword" required><div class="password-strength"><div class="strength-bar" id="strengthBar"></div></div><div class="strength-text" id="strengthText"></div></div>
+                <div class="form-group"><label for="confirmPassword">Confirm Password *</label><input type="password" id="confirmPassword" required><div class="error-msg" id="matchError"></div></div>
+                <p class="error-msg" id="accountError" role="status" aria-live="polite"></p>
+                <button type="submit" class="register-btn">Create Account</button>
+            </form>
+            
+            <div class="login-link"><p>Already have an account? <a href="index8.html">Login</a></p></div>
+        </div>
+    </div>
+    
+    <script>
+        const passwordInput = document.getElementById('regPassword');
+        const confirmInput = document.getElementById('confirmPassword');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+        
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            const colors = ['#dc3545', '#ffc107', '#28a745', '#20c997', '#0057D9'];
+            const texts = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+            strengthBar.style.width = `${(strength / 5) * 100}%`;
+            strengthBar.style.background = colors[Math.min(strength, 4)];
+            strengthText.textContent = texts[Math.min(strength, 4)] || '';
+            return strength >= 3;
+        }
+        
+        passwordInput.addEventListener('input', () => checkPasswordStrength(passwordInput.value));
+        
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+        
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            
+            document.getElementById('emailError').style.display = 'none';
+            document.getElementById('matchError').style.display = 'none';
+            
+            document.getElementById('accountError').style.display = 'none';
+
+            if (!fullName.trim()) { document.getElementById('emailError').textContent = 'Please enter your full name.'; document.getElementById('emailError').style.display = 'block'; isValid = false; }
+            else if (!validateEmail(email)) { document.getElementById('emailError').textContent = 'Enter a valid email address.'; document.getElementById('emailError').style.display = 'block'; isValid = false; }
+            else if (password.length < 6) { document.getElementById('matchError').textContent = 'Password must be at least 6 characters.'; document.getElementById('matchError').style.display = 'block'; isValid = false; }
+            else if (password !== confirm) { document.getElementById('matchError').textContent = 'Passwords do not match.'; document.getElementById('matchError').style.display = 'block'; isValid = false; }
+            
+            if (isValid) {
+                try {
+                    const profile = {
+                        name: fullName.trim(),
+                        email: email.trim().toLowerCase(),
+                        phone: document.getElementById('phone').value.trim()
+                    };
+                    localStorage.setItem('labmart_profile', JSON.stringify(profile));
+                    localStorage.setItem('labmart_user', profile.email);
+                    window.location.href = 'index5.html';
+                } catch (error) {
+                    console.error('Unable to save the local demo profile:', error);
+                    const accountError = document.getElementById('accountError');
+                    accountError.textContent = 'Could not save your demo profile. Please enable local storage and try again.';
+                    accountError.style.display = 'block';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
